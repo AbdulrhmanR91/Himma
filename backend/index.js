@@ -1,5 +1,5 @@
 // Load environment variables from .env file
-require("dotenv").config(); // This loads environment variables from a .env file
+require("dotenv").config({ path: require("path").join(__dirname, ".env") });
 
 // Import required modules
 const mongoose = require("mongoose"); // Importing mongoose for MongoDB interactions
