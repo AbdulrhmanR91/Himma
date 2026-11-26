@@ -4,7 +4,7 @@ require("dotenv").config(); // This loads environment variables from a .env file
 // Import required modules
 const mongoose = require("mongoose"); // Importing mongoose for MongoDB interactions
 
-// Connect to MongoDB using the connection string from config
+// Connect to MongoDB using the connection string from the environment
 const mongoUri = process.env.MONGODB_URI;
 
 if (!mongoUri) {
