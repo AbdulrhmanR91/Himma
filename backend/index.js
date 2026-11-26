@@ -2,11 +2,19 @@
 require("dotenv").config(); // This loads environment variables from a .env file
 
 // Import required modules
-const config = require("./config.json"); // Importing configuration from a JSON file
 const mongoose = require("mongoose"); // Importing mongoose for MongoDB interactions
 
 // Connect to MongoDB using the connection string from config
-mongoose.connect(config.connectionString); // Connecting to the database with the provided connection string
+const mongoUri = process.env.MONGODB_URI;
+
+if (!mongoUri) {
+    throw new Error("MONGODB_URI environment variable is required");
+}
+
+mongoose.connect(mongoUri).catch((error) => {
+    console.error("MongoDB connection failed:", error.message);
+    process.exit(1);
+});
 
 // Import the User and Note models
 const User = require("./models/user.model"); // Importing User model for user-related operations
